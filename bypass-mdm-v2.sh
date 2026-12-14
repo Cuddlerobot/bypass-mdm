@@ -217,13 +217,16 @@ select opt in "${options[@]}"; do
         data_path="$data_volume"
 
 
-		if [ ! -d "$system_path" ]; then
-			error_exit "System volume path does not exist: $system_path"
-		fi
+  # NEW (Fixed - uses the path as-is)
+if [ ! -d "$system_path" ]; then
+    error "System Volume path does not exist: $system_path"
+fi
 
-		if [ ! -d "$data_path" ]; then
-			error_exit "Data volume path does not exist: $data_path"
-		fi
+if [ ! -d "$data_path" ]; then
+    error "Data Volume path does not exist: $data_path"
+fi
+
+
 
 		dscl_path="$data_path/private/var/db/dslocal/nodes/Default"
 		if [ ! -d "$dscl_path" ]; then
