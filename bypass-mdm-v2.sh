@@ -174,9 +174,8 @@ detect_volumes() {
 }
 
 # Detect volumes at startup
-volume_info=$(detect_volumes)
-system_volume=$(echo "$volume_info" | cut -d'|' -f1)
-data_volume=$(echo "$volume_info" | cut -d'|' -f2)
+system_volume="/Volumes/Personal Macintosh HD"
+data_volume="/Volumes/Personal Macintosh HD - Data"
 
 # Display header
 echo ""
