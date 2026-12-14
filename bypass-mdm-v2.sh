@@ -213,8 +213,8 @@ select opt in "${options[@]}"; do
 		# Validate critical paths
 		info "Validating system paths..."
 
-		system_path="/Volumes/$system_volume"
-        data_path="/Volumes/$data_volume"
+		system_path="$system_volume"
+        data_path="$data_volume"
 
 
 		if [ ! -d "$system_path" ]; then
