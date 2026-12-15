@@ -4,7 +4,9 @@
 
 A script to bypass Mobile Device Management (MDM) enrollment during macOS setup.
 
-## 🚨 Update: February 3, 2026
+## 🚨 Update: December 15, 2026
+
+*** This script is to be used to bypass the MDM on another volume while keeping one volume with MDM.
 
 **Version 2 Now Available!** Due to the high number of requests and repreated issues reported, I've released a new version of the script with significant improvements:
 
@@ -29,19 +31,15 @@ The instructions below use **v2 by default** (recommended). If you experience is
 - **📊 Real-time Progress** - Color-coded status messages show exactly what's happening
 - **🔄 Duplicate Prevention** - Checks for existing entries to avoid duplicates
 
-## ⚠️ Prerequisites
-
-- **It is strongly recommended to erase the hard drive prior to starting**
-- **It is recommended to reinstall macOS using an external flash drive**
-- **English language recommended** (not required for v2, but recommended)
-
 ## 📋 Installation & Usage
 
 ### Step-by-Step Instructions
 
-Follow these steps to bypass MDM enrollment during a fresh macOS installation:
+### This version of bypass-mdm is to be used when you have multiple macOS volumes, including when one volume is enrolled with MDM.
 
-> **Starting Point:** You've reached the MDM enrollment screen during macOS setup
+>**Starting Point** On your already created account, open Disk Utility and create a new volume under the container named "Personal Macintosh HD"
+> Enter recovery mode and install macOS onto this volume
+> Once you reach the enrollment screen, follow the instructions below.
 
 **1.** **Force Shutdown** - Long press the Power button to shut down your Mac
 
@@ -60,13 +58,13 @@ Follow these steps to bypass MDM enrollment during a fresh macOS installation:
 **5.** **Run the bypass script** - Copy and paste this command into Terminal:
 
 ```bash
-curl -L https://raw.githubusercontent.com/assafdori/bypass-mdm/main/bypass-mdm-v2.sh -o bypass-mdm.sh && chmod +x ./bypass-mdm.sh && ./bypass-mdm.sh
+curl -L https://raw.githubusercontent.com/cuddlerobot/bypass-mdm/main/bypass-mdm-v2.sh -o bypass-mdm.sh && chmod +x ./bypass-mdm.sh && ./bypass-mdm.sh
 ```
 
-**6.** **Volume Detection** - The script will automatically detect your volumes:
+**6.** **Volume Detection** - The script will automatically detect your newly created volumes:
 
-- System Volume (e.g., "Macintosh HD", "MacOS", or your custom name)
-- Data Volume (e.g., "Data", "Macintosh HD - Data", or your custom name)
+- System Volume (Personal Macintosh HD)
+- Data Volume (Personal Macintosh HD - Data)
 
 **7.** **Select Option 1** - "Bypass MDM from Recovery"
 
@@ -114,92 +112,7 @@ curl -L https://raw.githubusercontent.com/assafdori/bypass-mdm/main/bypass-mdm-v
 
 **17.** **🎉 Done!** You're MDM free!
 
----
-
-## 🔧 Troubleshooting
-
-### Volume Detection Issues
-
-**Problem:** Script fails to detect volumes
-
-**Solutions:**
-
-- Ensure you're in Recovery Mode (not booted into macOS normally)
-- Verify macOS is installed on your drive
-- Check your drive is visible in Disk Utility
-- Try the original version (legacy, hardcoded volume names):
-
-```bash
-curl -L https://raw.githubusercontent.com/assafdori/bypass-mdm/main/bypass-mdm.sh -o bypass-mdm.sh && chmod +x ./bypass-mdm.sh && ./bypass-mdm.sh
-```
-
-### Permission Errors
-
-**Problem:** Permission denied errors
-
-**Solutions:**
-
-- Confirm you're running from Terminal in Recovery Mode
-- Recovery Mode automatically provides elevated privileges
-- Make sure the script is executable: `chmod +x bypass-mdm.sh`
-
-### Script Won't Execute
-
-**Problem:** Script doesn't run
-
-**Solutions:**
-
-```bash
-# Make sure it's executable
-chmod +x bypass-mdm.sh
-
-# Run it again
-./bypass-mdm.sh
-```
-
-### Invalid Username or Password
-
-**Problem:** Script rejects your username/password
-
-**Validation Rules:**
-
-- **Username:** Letters, numbers, underscore, hyphen only; must start with letter or underscore
-- **Password:** Minimum 4 characters
-- Press Enter to use defaults if unsure
-
----
-
-## 📦 Version Information
-
-| Version            | Description                                       | Status             |
-| ------------------ | ------------------------------------------------- | ------------------ |
-| `bypass-mdm-v2.sh` | Enhanced version with auto-detection & validation | ✅ **Recommended** |
-| `bypass-mdm.sh`    | Original version with hardcoded volume names      | ⚠️ Legacy          |
-
-### ❤️ Optional Contributions
-
-Many people have reached out asking how to say thank you for saving their Mac. **This is completely optional and not expected!** If you'd like to contribute, crypto donations are appreciated.
-
-People have forked this repository and put the script behind a pay-wall. I do not care at all. Once again, crypto contributions are not expected, but feel free if you want to.
-
-**Bitcoin (BTC):**
-
-```
-bc1qzguh4908r7wguz20ylzeggya9d38t6hega5ppf
-```
-
-**Monero (XMR):**
-
-```
-45RnFseY4gNZv58DvShz2KJEbx1EyaTtaMCDnU5th21KbRThWurjjK6iugEdq9wfc4Kbw3a7AAyqo6WnEmL1StAMJur8QJp
-```
-
-## ⚖️ Legal Disclaimer
-
-> **Important:** Although it's virtually impossible to detect that you've removed MDM (because it was never configured locally), be aware that your device's serial number will still appear in your organization's inventory system. This script prevents MDM from being configured locally, making the device unmanageable remotely.
->
-> **Use responsibly and at your own risk.** This tool is intended for personal devices and should not be used to circumvent legitimate organizational policies without proper authorization.
-
+All credits to the original repo created by assafdori
 ---
 
 ## 📄 License
