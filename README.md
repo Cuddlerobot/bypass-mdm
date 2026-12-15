@@ -6,7 +6,7 @@ A script to bypass Mobile Device Management (MDM) enrollment during macOS setup.
 
 ## 🚨 Update: December 15, 2026
 
-**This script is to be used to bypass the MDM on another volume while keeping one volume with MDM.
+**This script is to be used to bypass the MDM on another volume while keeping one volume with MDM.**
 
 **Version 2 Now Available!** Due to the high number of requests and repreated issues reported, I've released a new version of the script with significant improvements:
 
