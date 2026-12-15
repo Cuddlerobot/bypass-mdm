@@ -24,7 +24,6 @@ The instructions below use **v2 by default** (recommended). If you experience is
 
 ## ✨ Features
 
-- **🔍 Smart Volume Detection** - Automatically detects system and data volumes regardless of custom names
 - **✅ Input Validation** - Validates usernames and passwords to prevent common errors
 - **🛡️ Comprehensive Error Handling** - Clear error messages guide you through any issues
 - **🎯 UID Conflict Resolution** - Automatically finds available user IDs to avoid conflicts
