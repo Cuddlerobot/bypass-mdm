@@ -34,7 +34,7 @@ The instructions below use **v2 by default** (recommended). If you experience is
 
 ### Step-by-Step Instructions
 
-### This version of bypass-mdm is to be used when you have multiple macOS volumes, including when one volume is enrolled with MDM.
+### This version of bypass-mdm is to be used on a separate macOS volume to the one that is managed by an MDM.
 
 >**Starting Point** On your already created account, open Disk Utility and create a new volume under the container named "Personal Macintosh HD"
 > Enter recovery mode and install macOS onto this volume
